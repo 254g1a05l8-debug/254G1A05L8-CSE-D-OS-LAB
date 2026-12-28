@@ -1,42 +1,27 @@
-
 #include <stdio.h>
+#include <dirent.h>
 
 int main()
 {
-    FILE *src, *dest;
-    int ch;
-    char source[100], target[100];
+    DIR *d;
+    struct dirent *dir;
 
-    printf("Enter source file name: ");
-    scanf("%99s", source);
+    d = opendir(".");
 
-    printf("Enter destination file name: ");
-    scanf("%99s", target);
-
-    src = fopen(source, "r");
-
-    if (src == NULL)
+    if (d == NULL)
     {
-        printf("Source file not found\n");
+        printf("Unable to open directory");
         return 1;
     }
 
-    dest = fopen(target, "w");
-
-    if (dest == NULL)
+    while ((dir = readdir(d)) != NULL)
     {
-        printf("Cannot create destination file\n");
-        fclose(src);
-        return 1;
+        if (dir->d_name[0] != '.')
+        {
+            printf("%s\n", dir->d_name);
+        }
     }
 
-    while ((ch = fgetc(src)) != EOF)
-        fputc(ch, dest);
-
-    printf("File copied successfully\n");
-
-    fclose(src);
-    fclose(dest);
-
+    closedir(d);
     return 0;
 }

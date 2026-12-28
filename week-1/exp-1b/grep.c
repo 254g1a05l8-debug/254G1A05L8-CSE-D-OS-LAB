@@ -1,36 +1,37 @@
-
 #include <stdio.h>
 #include <string.h>
 
-int main()
+#define MAX_LINE 1024
+
+int main(int argc, char *argv[])
 {
-    FILE *fp;
-    char filename[100], word[100];
-    char line[500];
-
-    printf("Enter file name: ");
-    scanf("%99s", filename);
-
-    printf("Enter word to search: ");
-    scanf("%99s", word);
-
-    fp = fopen(filename, "r");
-
-    if (fp == NULL)
+    if (argc != 3)
     {
-        printf("File not found\n");
+        fprintf(stderr, "Usage: %s <pattern> <filename>\n", argv[0]);
         return 1;
     }
 
-    while (fgets(line, sizeof(line), fp) != NULL)
+    FILE *fp = fopen(argv[2], "r");
+
+    if (!fp)
     {
-        if (strstr(line, word) != NULL)
-            printf("%s", line);
+        perror("fopen");
+        return 1;
+    }
+
+    char line[MAX_LINE];
+    int line_num = 1;
+
+    while (fgets(line, sizeof(line), fp))
+    {
+        if (strstr(line, argv[1]) != NULL)
+        {
+            printf("%d: %s", line_num, line);
+        }
+
+        line_num++;
     }
 
     fclose(fp);
-
     return 0;
 }
-
-
