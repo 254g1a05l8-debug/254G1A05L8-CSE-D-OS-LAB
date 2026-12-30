@@ -1,0 +1,8 @@
+dir
+dir2
+example.txt
+file1
+file2
+name
+week-1
+week-2
